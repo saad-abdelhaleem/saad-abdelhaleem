@@ -6,3 +6,4 @@
 .gitignore
 .assetsignore
 _headers
+wrangler.jsonc

@@ -1,0 +1,9 @@
+// Lets every Cloudflare build (production and branch previews) find the
+// static site without extra flags in the dashboard.
+{
+  "name": "saad-abdelhaleem",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "."
+  }
+}
