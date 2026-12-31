@@ -38,6 +38,15 @@
     if (location.hash) open(location.hash.slice(1), false);
   }
 
+  /* ---------- Home: link outlines and labels light up together ---------- */
+  document.querySelectorAll('.hot a[data-tag]').forEach(function (a) {
+    var tag = document.getElementById(a.getAttribute('data-tag'));
+    var on = function () { a.classList.add('on'); if (tag) tag.classList.add('on'); };
+    var off = function () { a.classList.remove('on'); if (tag) tag.classList.remove('on'); };
+    ['mouseenter', 'focus'].forEach(function (e) { a.addEventListener(e, on); if (tag) tag.addEventListener(e, on); });
+    ['mouseleave', 'blur'].forEach(function (e) { a.addEventListener(e, off); if (tag) tag.addEventListener(e, off); });
+  });
+
   /* ---------- Projects: kanban card -> detail panel ---------- */
   var detail = document.getElementById('detail');
   if (detail) {
